@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
 ### Added
 
 - `Interrupt` Hook Event, which Claude Code fires when an interrupt ends the main conversation's turn; it gets the generic Hook Input, and a Registration that sets `async` on it is rejected, since Claude Code ignores it there.
@@ -34,6 +36,7 @@ First release.
 - A Laravel Boost skill, `laravel-claude-hooks-writing-hooks`, for coding agents.
 - A scheduled CI job that compares the package's Hook Events with the Claude Code hooks reference.
 
-[Unreleased]: https://github.com/robertogallea/laravel-claude-hooks/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/robertogallea/laravel-claude-hooks/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/robertogallea/laravel-claude-hooks/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/robertogallea/laravel-claude-hooks/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/robertogallea/laravel-claude-hooks/releases/tag/v0.1.0
