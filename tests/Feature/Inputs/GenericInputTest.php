@@ -7,7 +7,7 @@ it('lists every Hook Event of the hooks reference', function () {
     expect(array_map(fn (Event $event) => $event->value, Event::cases()))->toEqualCanonicalizing([
         'SessionStart', 'Setup', 'UserPromptSubmit', 'UserPromptExpansion', 'PreToolUse', 'PermissionRequest',
         'PermissionDenied', 'PostToolUse', 'PostToolUseFailure', 'PostToolBatch', 'PreSkillShellCommand', 'Notification', 'MessageDisplay',
-        'SubagentStart', 'SubagentStop', 'TaskCreated', 'TaskCompleted', 'Stop', 'StopFailure', 'TeammateIdle',
+        'SubagentStart', 'SubagentStop', 'TaskCreated', 'TaskCompleted', 'Stop', 'StopFailure', 'Interrupt', 'TeammateIdle',
         'InstructionsLoaded', 'ConfigChange', 'CwdChanged', 'DirectoryAdded', 'FileChanged', 'WorktreeCreate',
         'WorktreeRemove', 'PreCompact', 'PostCompact', 'PreModelSwitch', 'PostModelSwitch', 'Elicitation',
         'ElicitationResult', 'SessionEnd',

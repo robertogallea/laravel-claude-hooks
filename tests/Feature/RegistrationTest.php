@@ -120,6 +120,12 @@ class WatchesModelSwitches extends HookCommand
 #[ClaudeHook]
 class WatchesAnything extends WatchesModelSwitches {}
 
+#[ClaudeHook(matcher: 'user', event: Event::Interrupt)]
+class LogsInterrupts extends WatchesModelSwitches {}
+
+#[ClaudeHook(event: Event::Interrupt, async: true)]
+class LogsInterruptsInTheBackground extends WatchesModelSwitches {}
+
 it('registers a Hook Command for the event its handler takes', function () {
     $this->assertRegistered(GuardEnvFiles::class, event: Event::PreToolUse);
 });
@@ -196,6 +202,14 @@ it('rejects the http Transport for a Hook Command that is not http-safe', functi
 it('registers a generic handler for the event it names', function () {
     $this->assertRegistered(WatchesModelSwitches::class, event: Event::PreModelSwitch, matcher: 'opus');
 });
+
+it('registers a matcher on Interrupt', function () {
+    $this->assertRegistered(LogsInterrupts::class, event: Event::Interrupt, matcher: 'user');
+});
+
+it('rejects async on Interrupt, where Claude Code ignores it', function () {
+    app(Registrations::class)->of(LogsInterruptsInTheBackground::class);
+})->throws(InvalidRegistration::class, LogsInterruptsInTheBackground::class.' sets async on Interrupt, where Claude Code ignores it: run it in the foreground.');
 
 it('rejects a generic handler without an explicit event', function () {
     app(Registrations::class)->of(WatchesAnything::class);

@@ -24,6 +24,7 @@ enum Event: string
     case TaskCompleted = 'TaskCompleted';
     case Stop = 'Stop';
     case StopFailure = 'StopFailure';
+    case Interrupt = 'Interrupt';
     case TeammateIdle = 'TeammateIdle';
     case InstructionsLoaded = 'InstructionsLoaded';
     case ConfigChange = 'ConfigChange';
@@ -90,6 +91,14 @@ enum Event: string
     public function honoursOnFailure(): bool
     {
         return ! in_array($this, [self::Stop, self::SubagentStop, self::TaskCompleted, self::TeammateIdle], true);
+    }
+
+    /**
+     * Whether Claude Code runs an `async` hook on this event in the background; on `Interrupt` it ignores the field.
+     */
+    public function honoursAsync(): bool
+    {
+        return $this !== self::Interrupt;
     }
 
     /**
