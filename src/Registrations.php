@@ -166,6 +166,10 @@ final class Registrations
             throw new InvalidRegistration("{$command} sets a matcher on {$event}, which takes none: Claude Code would ignore it.");
         }
 
+        if ($registration->async && ! $registration->event->honoursAsync()) {
+            throw new InvalidRegistration("{$command} sets async on {$event}, where Claude Code ignores it: run it in the foreground.");
+        }
+
         if ($registration->failClosed) {
             if (! $registration->event->honoursOnFailure()) {
                 throw new InvalidRegistration("{$command} fails closed on {$event}, where Claude Code ignores onFailure: blocking would send Claude back to work on a hook it cannot repair.");

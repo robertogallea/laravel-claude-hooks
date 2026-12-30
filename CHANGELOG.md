@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `Interrupt` Hook Event, which Claude Code fires when an interrupt ends the main conversation's turn; it gets the generic Hook Input, and a Registration that sets `async` on it is rejected, since Claude Code ignores it there.
+
 ## [0.2.0] - 2026-11-25
 
 ### Added

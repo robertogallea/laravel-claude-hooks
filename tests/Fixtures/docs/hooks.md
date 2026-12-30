@@ -122,6 +122,12 @@ Runs instead of [Stop](#stop) when the turn ends due to an API error. Claude Cod
 
 #### StopFailure input
 
+### Interrupt
+
+Runs when an interrupt ends Claude's turn in the main conversation, such as when you press `Esc`. Use it to log an interrupted turn or clean up after one. Apart from [`terminalSequence`](#emit-terminal-notifications), Claude Code ignores the hook's output and exit code.
+
+#### Interrupt input
+
 ### TeammateIdle
 
 Runs when an [agent team](/docs/en/agent-teams) teammate is about to go idle after finishing its turn. Use this to enforce quality gates before a teammate stops working, such as requiring passing lint checks or verifying that output files exist.
